@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather - Live Weather Forecast</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+    <div class="background"></div>
+
+    <div class="container">
+
+        
+        <header>
+            <h1><i class="fa-solid fa-cloud-sun"></i> Weather</h1>
+
+            <div class="theme-toggle">
+                <button id="themeBtn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        
+        <section class="search-box glass">
+
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search city..."
+                    autocomplete="off">
+
+                <button id="searchBtn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+                <button id="locationBtn">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+
+                <button id="voiceBtn">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+            </div>
+
+            
+            <div id="recentSearches" class="recent-searches"></div>
+
+        </section>
+
+        
+        <div id="loader" class="loader hidden"></div>
+
+        
+        <div id="errorMessage" class="error hidden"></div>
+
+        
+        <section class="weather-card glass hidden" id="weatherCard">
+
+            <div class="weather-top">
+
+                <div>
+                    <h2 id="cityName">City</h2>
+                    <p id="country">Country</p>
+                </div>
+
+                <div class="unit-toggle">
+                    <button id="unitBtn">°C</button>
+                </div>
+
+            </div>
+
+            <div class="weather-main">
+
+                <img
+                    id="weatherIcon"
+                    src=""
+                    alt="Weather Icon">
+
+                <div>
+
+                    <h1 id="temperature">0°C</h1>
+
+                    <h3 id="weatherCondition">
+                        Clear Sky
+                    </h3>
+
+                    <p id="feelsLike">
+                        Feels like 0°C
+                    </p>
+
+                </div>
+
+            </div>
+
+            
+            <div class="weather-tip" id="weatherTip">
+                ☀️ Have a wonderful day!
+            </div>
+
+        </section>
+
+        
+        <section class="details-grid">
+
+            <div class="detail glass">
+                <i class="fa-solid fa-droplet"></i>
+                <h4>Humidity</h4>
+                <p id="humidity">--%</p>
+            </div>
+
+            <div class="detail glass">
+                <i class="fa-solid fa-wind"></i>
+                <h4>Wind</h4>
+                <p id="wind">-- km/h</p>
+            </div>
+
+            <div class="detail glass">
+                <i class="fa-solid fa-gauge-high"></i>
+                <h4>Pressure</h4>
+                <p id="pressure">-- hPa</p>
+            </div>
+
+            <div class="detail glass">
+                <i class="fa-solid fa-eye"></i>
+                <h4>Visibility</h4>
+                <p id="visibility">-- km</p>
+            </div>
+
+            <div class="detail glass">
+                <i class="fa-solid fa-cloud"></i>
+                <h4>Clouds</h4>
+                <p id="clouds">--%</p>
+            </div>
+
+            <div class="detail glass">
+                <i class="fa-solid fa-sun"></i>
+                <h4>UV Index</h4>
+                <p id="uv">--</p>
+            </div>
+
+            <div class="detail glass">
+                <i class="fa-solid fa-smog"></i>
+                <h4>Air Quality</h4>
+                <p id="aqi">--</p>
+            </div>
+
+            <div class="detail glass">
+                <i class="fa-solid fa-temperature-half"></i>
+                <h4>Feels Like</h4>
+                <p id="feels">--°</p>
+            </div>
+
+        </section>
+
+        
+        <section class="sun-section glass">
+
+            <div class="sun-card">
+                <i class="fa-solid fa-sun"></i>
+                <h4>Sunrise</h4>
+                <p id="sunrise">--</p>
+            </div>
+
+            <div class="sun-card">
+                <i class="fa-solid fa-moon"></i>
+                <h4>Sunset</h4>
+                <p id="sunset">--</p>
+            </div>
+
+        </section>
+
+        
+        <section class="clock glass">
+
+            <h2 id="liveTime">00:00:00</h2>
+
+            <p id="liveDate">
+                Monday, January 1
+            </p>
+
+        </section>
+
+       
+        <section class="glass">
+
+            <h2>
+                <i class="fa-solid fa-clock"></i>
+                Hourly Forecast
+            </h2>
+
+            <div
+                id="hourlyForecast"
+                class="hourly-container">
+            </div>
+
+        </section>
+
+       
+        <section class="glass">
+
+            <h2>
+                <i class="fa-solid fa-calendar-days"></i>
+                5-Day Forecast
+            </h2>
+
+            <div
+                id="forecast"
+                class="forecast-container">
+            </div>
+
+        </section>
+
+        
+        <section class="glass">
+
+            
+
+        </section>
+
+       
+        <footer>
+
+            
+
+            <small>
+                Live Weather powered by OpenWeatherMap API
+            </small>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
